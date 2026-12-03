@@ -1,0 +1,66 @@
+12.01 22:06
+[week-8]
+1.To implement linear search
+#include<stdio.h>
+int main()
+{
+    int a[10], i, ne, se, verify = 1;
+    printf("Enter number of array elements: ");
+    scanf("%d", &ne);
+    printf("Enter search element: ");
+    scanf("%d", &se);
+    for (i = 0; i < ne; i++)
+    {
+        printf("\nEnter a[%d] value: ", i);
+        scanf("%d", &a[i]);
+        if (a[i] == se)
+        {
+            printf("Search element is found at a[%d] location", i);
+            verify = 1;
+            break;
+        }
+        else
+            verify = 0;
+    }
+    if (verify == 0)
+        printf("Search element is not found");
+    return 0;
+}
+2.To implement binary search 
+#include <stdio.h>
+int main()
+{
+    int a[15], n, low = 0, high, mid, i, se, found = 0;
+    printf("Enter total number of array elements and search element:");
+    scanf("%d%d", &n, &se);
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter a[%d] value:", i);
+        scanf("%d", &a[i]);
+    }
+    high = n - 1;
+    while(low <= high)
+    {
+        mid = (low + high) / 2;
+        if(a[mid] == se)
+        {
+            printf("Element found");
+            found = 1;
+            break;
+        }
+        else if(a[mid] < se)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+    if(found == 0)
+    {
+        printf("Element not found");
+    }
+    return 0;
+}
+
